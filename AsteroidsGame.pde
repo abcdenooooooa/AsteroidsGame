@@ -1,6 +1,6 @@
 Spaceship ship = new Spaceship();
-ArrayList < Particle > p = new ArrayList < Particle >();
-ArrayList < Asteroid > a = new ArrayList < Asteroid >();
+ArrayList < Particle > p = new ArrayList <Particle>();
+ArrayList < Asteroid > a = new ArrayList <Asteroid>();
 Star[] s = new Star[500];
 float originX = 300;
 float originY = 300;

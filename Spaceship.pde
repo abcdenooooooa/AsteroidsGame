@@ -43,7 +43,7 @@ class Spaceship extends Floater{
   }
 }
 
-class Particle extends Spaceship{
+class Particle extends Floater{
   private int index;
   public Particle(int i){
     myPointDirection = ship.getPointDirection();

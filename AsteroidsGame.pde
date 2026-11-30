@@ -19,7 +19,7 @@ public void setup(){
 
 public void draw(){
   noStroke();
-  //background(0);
+  background(0);
   ship.move();
   ship.adjustToCenter();
   ship.show();

@@ -1,7 +1,7 @@
 Spaceship ship = new Spaceship();
 ArrayList <Particle> p = new ArrayList <Particle>();
 ArrayList <Asteroid> a = new ArrayList <Asteroid>();
-Star[] s = new Star[500];
+Star[] s = new Star[250];
 float originX = 300;
 float originY = 300;
 double shipXDistToCenter, shipYDistToCenter;

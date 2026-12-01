@@ -6,7 +6,7 @@ float originX = 300;
 float originY = 300;
 double shipXDistToCenter, shipYDistToCenter;
 
-void setup(){
+public void setup(){
   size(600,600);
   background(0);
   for (int i = 0; i < s.length; i++){
@@ -17,7 +17,7 @@ void setup(){
   }
 }
 
-void draw(){
+public void draw(){
   noStroke();
   background(0);
   ship.move();

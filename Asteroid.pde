@@ -6,8 +6,8 @@ class Asteroid extends Floater{
     yCorners = new float[corners];
     for (int i = 0; i < corners; i++){
       int l = 15+(int)(Math.random()*11);
-      xCorners[i] = (float)(Math.sin(Math.toRadians(i*(360/corners)))*l);
-      yCorners[i] = (float)(Math.cos(Math.toRadians(i*(360/corners)))*l);
+      xCorners[i] = (float)(Math.sin((Math.PI/180)i*(360/corners))*l);
+      yCorners[i] = (float)(Math.cos((Math.PI/180)i*(360/corners))*l);
     }
     myCenterX = -5700+(int)(Math.random()*12000);
     myCenterY = -5700+(int)(Math.random()*12000);

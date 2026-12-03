@@ -1,4 +1,5 @@
 class Spaceship extends Floater{
+  private boolean shooting;
   public Spaceship(){
     
     xCorners = new float[]{-15,15,15,18,20,18,15,15,-15,-14};
@@ -23,6 +24,7 @@ class Spaceship extends Floater{
       myPointDirection = Math.random()*360;
       degreesOfRotation = 0;
     }
+    if (!shooting){shooting = k == ' ';}
   }
   
   public void stopKey(char k){
@@ -35,11 +37,20 @@ class Spaceship extends Floater{
     if (turningRight && k == 'd'){
       turningRight = false;
     }
+    if (shooting && k == ' '){
+      shooting = false;
+    }
   }
   
   public void adjustToCenter(){
     myCenterX -= (myCenterX - 300)/5;
     myCenterY -= (myCenterY - 300)/5;
+  }
+  
+  public void checkShooting(){
+    if (shooting){
+      b.add(new Bullet(b.size()));
+    }
   }
 }
 
@@ -52,8 +63,6 @@ class Particle extends Floater{
     yCorners = new float[]{2,-2,-2,2};
     myCenterX = ship.getX() - (16)*Math.cos(myPointDirection*(Math.PI/180));
     myCenterY = ship.getY() - (16)*Math.sin(myPointDirection*(Math.PI/180));
-    myCenterX -= (myCenterX - 300)/5;
-    myCenterY -= (myCenterY - 300)/5;
     myXspeed = -2*Math.cos(ship.getPointDirection()*(Math.PI/180)) -0.5+ Math.random();
     myYspeed = -2*Math.sin(ship.getPointDirection()*(Math.PI/180)) -0.5+ Math.random();
     myColor = (255);
@@ -65,10 +74,11 @@ class Particle extends Floater{
     myOpacity -= 15;
     if (myOpacity <= 0){deleteParticle(index);}
   }
+ 
   
   public void adjust(){
-    myCenterX -= shipXDistToCenter/5;
-    myCenterY -= shipYDistToCenter/5;
+    myCenterX -= shipXDistToCenter/4;
+    myCenterY -= shipYDistToCenter/4;
   }
 
   public int getIndex(){

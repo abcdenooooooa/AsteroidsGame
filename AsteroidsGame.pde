@@ -61,7 +61,6 @@ public void draw(){
 
 public void keyPressed(){
   ship.checkKey(key);
-  System.out.println(key);
 }
 
 public void keyReleased(){

@@ -21,15 +21,15 @@ class Asteroid extends Floater{
   }
   
   public void adjust(){
-    myCenterX -= shipXDistToCenter/5;
-    myCenterY -= shipYDistToCenter/5;
+    myCenterX -= shipXDistToCenter/4;
+    myCenterY -= shipYDistToCenter/4;
   }
   
-  public void checkCollision(){
-    if (dist((float)myCenterX,(float)myCenterY,(float)ship.getX(),(float)ship.getY()) < 25){
-      deleteAsteroid(index);
-    }
-  }
+  //public void checkCollision(){
+  //  if (dist((float)myCenterX,(float)myCenterY,(float)ship.getX(),(float)ship.getY()) < 25){
+  //    deleteAsteroid(index);
+  //  }
+  //}
 
   public int getIndex(){
     return index;

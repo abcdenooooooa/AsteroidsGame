@@ -30,8 +30,8 @@ public void draw(){
   ship.checkAccelerating();
   shipXDistToCenter = ship.getX() - 300;
   shipYDistToCenter = ship.getY() - 300;
-  originX -= shipXDistToCenter/5;
-  originY -= shipYDistToCenter/5;
+  originX -= shipXDistToCenter/4;
+  originY -= shipYDistToCenter/4;
   for (int i = 0; i < p.size(); i++){
     p.get(i).move();
     p.get(i).adjust();
@@ -51,7 +51,6 @@ public void draw(){
       i--;
       score++;
       health--;
-      
     }
   }
   for (int i = 0; i < b.size(); i++){

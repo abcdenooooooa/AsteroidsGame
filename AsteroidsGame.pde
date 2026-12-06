@@ -101,15 +101,20 @@ public void deleteBullet(int ind){
 }
 
 public void checkBulletAndAsteroidCollision(){
+  boolean collision = false;
   for (int i = 0; i < a.size(); i++){
     for (int j = 0; j < b.size(); j++){
-      if (dist((float)a.get(i).getX(),(float)a.get(i).getY(),(float)b.get(j).getX(),(float)b.get(j).getY()) < 30){
-        a.remove(i);
-        i--;
-        b.remove(j);
-        j--;
-        score++;
+      if (!collision){
+        if (dist((float)a.get(i).getX(),(float)a.get(i).getY(),(float)b.get(j).getX(),(float)b.get(j).getY()) < 30){
+          a.remove(i);
+          i--;
+          b.remove(j);
+          j--;
+          score++;
+          collision = true;
+        }
       }
     }
+    collision = false;
   }
 }

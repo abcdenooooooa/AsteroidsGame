@@ -18,12 +18,6 @@ class Bullet extends Floater{
     myCenterY -= shipYDistToCenter/4;
   }
   
-  public void checkCollision(){
-    if (dist((float)myCenterX,(float)myCenterY,(float)ship.getX(),(float)ship.getY()) < 5){
-      deleteBullet(index);
-    }
-  }
-  
   public void setIndex(int i){
     index = i;
   }

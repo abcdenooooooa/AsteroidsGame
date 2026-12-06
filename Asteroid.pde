@@ -24,12 +24,6 @@ class Asteroid extends Floater{
     myCenterX -= shipXDistToCenter/4;
     myCenterY -= shipYDistToCenter/4;
   }
-  
-  //public void checkCollision(){
-  //  if (dist((float)myCenterX,(float)myCenterY,(float)ship.getX(),(float)ship.getY()) < 25){
-  //    deleteAsteroid(index);
-  //  }
-  //}
 
   public int getIndex(){
     return index;

@@ -1,5 +1,6 @@
 class Spaceship extends Floater{
   private boolean shooting;
+  private int a;
   public Spaceship(){
     
     xCorners = new float[]{-15,15,15,18,20,18,15,15,-15,-14};
@@ -48,8 +49,16 @@ class Spaceship extends Floater{
   }
   
   public void checkShooting(){
-    if (shooting){
+    if (shooting && a < 1){
       b.add(new Bullet(b.size()));
+      a = 5;
+    }
+    a--;
+  }
+  
+  public void checkAccelerating(){
+    if (accel){
+      p.add(new Particle(p.size()));
     }
   }
 }
@@ -63,8 +72,8 @@ class Particle extends Floater{
     yCorners = new float[]{2,-2,-2,2};
     myCenterX = ship.getX() - (16)*Math.cos(myPointDirection*(Math.PI/180));
     myCenterY = ship.getY() - (16)*Math.sin(myPointDirection*(Math.PI/180));
-    myXspeed = -2*Math.cos(ship.getPointDirection()*(Math.PI/180)) -0.5+ Math.random();
-    myYspeed = -2*Math.sin(ship.getPointDirection()*(Math.PI/180)) -0.5+ Math.random();
+    myXspeed = -2*Math.cos(ship.getPointDirection()*(Math.PI/180)) -0.5+ Math.random() + ship.getXspeed();
+    myYspeed = -2*Math.sin(ship.getPointDirection()*(Math.PI/180)) -0.5+ Math.random() + ship.getYspeed();
     myColor = (255);
     myOpacity = 255;
     index = i;

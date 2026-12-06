@@ -14,10 +14,10 @@ class Floater //Do NOT modify the Floater class! Make changes in the Spaceship c
   public void accelerate ()   
   {          
     double dRadians = myPointDirection*(Math.PI/180);     
-  
+    
     myXspeed += (0.1 * Math.cos(dRadians));    
     myYspeed += (0.1 * Math.sin(dRadians));      
-    p.add(new Particle(p.size()));
+    
   }   
   public void turn ()   
   {        

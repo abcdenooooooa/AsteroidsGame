@@ -51,6 +51,8 @@ class Spaceship extends Floater{
   public void checkShooting(){
     if (shooting && a < 1){
       b.add(new Bullet(b.size()));
+      myXspeed -= 0.1*Math.cos(ship.getPointDirection()*(Math.PI/180));
+      myYspeed -= 0.1*Math.sin(ship.getPointDirection()*(Math.PI/180));
       a = 5;
     }
     a--;
